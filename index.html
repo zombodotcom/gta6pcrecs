@@ -112,6 +112,60 @@ strong { color: #fff; font-weight: 600; }
 .callout.green .callout-title { color: var(--green); }
 .callout p:last-child { margin-bottom: 0; }
 
+/* ── CALLOUT COMPARISON LAYOUT ── */
+.callout-comparison {
+  display: flex; align-items: stretch; gap: 1rem;
+  margin: 1rem 0; padding: 0;
+}
+.comparison-col {
+  flex: 1; background: var(--bg2); border-radius: 10px; padding: 1.25rem;
+  border: 1px solid var(--border);
+}
+.comparison-header {
+  font-weight: 700; font-size: 1rem; margin-bottom: 0.25rem;
+}
+.comparison-header.good { color: var(--green); }
+.comparison-header.orange { color: var(--orange); }
+.comparison-price {
+  font-family: var(--mono); font-size: 1.4rem; font-weight: 700;
+  color: var(--accent); margin-bottom: 0.75rem;
+}
+.comparison-detail {
+  font-size: 0.85rem; color: var(--text-dim); line-height: 1.5;
+  padding: 0.3rem 0; border-top: 1px solid var(--border);
+}
+.comparison-detail.good { color: var(--green); }
+.comparison-detail.up { color: var(--red); }
+.comparison-vs {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 0.85rem; color: var(--text-muted);
+  font-weight: 600; flex-shrink: 0;
+}
+.callout-verdict {
+  margin-top: 0.75rem; font-size: 0.9rem; color: var(--text);
+  padding-top: 0.75rem; border-top: 1px solid var(--border);
+}
+
+/* ── CALLOUT MATH LAYOUT ── */
+.callout-math {
+  margin: 1rem 0; background: var(--bg2); border-radius: 10px;
+  border: 1px solid var(--border); overflow: hidden;
+}
+.math-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.math-row:last-child { border-bottom: none; }
+.math-row.result {
+  background: rgba(85,192,122,0.08);
+  font-weight: 600;
+}
+.math-label { color: var(--text-dim); }
+.math-value { font-family: var(--mono); font-weight: 700; font-size: 1rem; }
+.math-value.good { color: var(--green); }
+.math-value.up { color: var(--red); }
+
 /* ── TABLES ── */
 .table-wrap { overflow-x: auto; margin: 2rem 0; border-radius: 10px; border: 1px solid var(--border); }
 table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
@@ -249,17 +303,89 @@ tbody tr:last-child td { border-bottom: none; }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 768px) {
-  .hero { min-height: 50vh; padding: 3rem 1.5rem; }
-  .content { padding: 0 1.25rem; }
-  section { padding: 3rem 0; }
-  .build-header, .build-total, .build-note { padding-left: 1.25rem; padding-right: 1.25rem; }
-  .nav-bar { padding: 0 0.5rem; }
-  .nav-bar a { padding: 0.8rem 0.6rem; font-size: 0.7rem; }
+  .hero { min-height: 45vh; padding: 2.5rem 1.25rem; }
+  .hero h1 { font-size: clamp(2.2rem,10vw,3.5rem); }
+  .hero-sub { font-size: 0.95rem; }
+  .content { padding: 0 1rem; }
+  section { padding: 2.5rem 0; }
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 0.9rem; margin-top: 2rem; }
+  .lead { font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+  /* ── MOBILE NAV ── */
+  .nav-bar {
+    padding: 0.5rem 0.5rem; flex-wrap: wrap; justify-content: center;
+    gap: 0.25rem 0.15rem; overflow-x: visible;
+  }
+  .nav-bar a {
+    padding: 0.45rem 0.55rem; font-size: 0.62rem;
+    flex: 0 0 auto; letter-spacing: 0;
+    border-radius: 6px; background: var(--bg3);
+  }
+  .nav-bar a:hover, .nav-bar a.active {
+    background: var(--accent); color: var(--bg);
+  }
+
+  /* ── MOBILE TABLES ── */
+  .table-wrap { margin: 1.25rem 0; border-radius: 8px; }
+  table { font-size: 0.78rem; }
+  thead th { font-size: 0.65rem; padding: 0.6rem 0.5rem; }
+  tbody td { padding: 0.5rem 0.5rem; }
+
+  /* ── MOBILE STATS ── */
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat { padding: 1rem 0.75rem; }
+  .stat-value { font-size: 1.5rem; }
+  .stat-label { font-size: 0.65rem; }
+
+  /* ── MOBILE CHARTS ── */
+  .chart-container { padding: 1rem 0.5rem; margin: 1.25rem 0; }
+  .chart-container canvas { min-height: 280px; }
+  .chart-title { font-size: 0.65rem; letter-spacing: 0.04em; }
+  .chart-subtitle { font-size: 0.75rem; }
+
+  /* ── MOBILE BUILDS ── */
+  .build-header { padding: 1rem 1.25rem; }
+  .build-header h4 { font-size: 1.3rem; }
+  .build-total { padding: 0.75rem 1.25rem; }
+  .build-total .total-price { font-size: 1.1rem; }
+  .build-note { padding: 1rem 1.25rem; font-size: 0.82rem; }
+  .build-tag { font-size: 0.65rem; padding: 0.25rem 0.7rem; }
+
+  /* ── MOBILE CALLOUTS ── */
+  .callout { padding: 1.25rem 1.25rem; margin: 1.5rem 0; }
+  .callout-title { font-size: 0.75rem; }
+  .callout-comparison { flex-direction: column; gap: 0; }
+  .comparison-vs { padding: 0.5rem 0; }
+  .comparison-col { padding: 1rem; }
+  .comparison-price { font-size: 1.1rem; }
+  .math-row { padding: 0.6rem 1rem; font-size: 0.82rem; }
+  .math-value { font-size: 0.85rem; }
+
+  /* ── MOBILE PLATFORM CARDS ── */
+  .platform-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .platform-card { padding: 1.25rem; }
+  .platform-card h4 { font-size: 1.2rem; }
+  .platform-card .detail { font-size: 0.82rem; }
+  .platform-card .detail-value { font-size: 0.78rem; }
+
+  /* ── MOBILE UPGRADE PATHS ── */
   .upgrade-path { flex-direction: column; }
-  .upgrade-step { border-right: none; border-bottom: 1px solid var(--border); }
+  .upgrade-step { border-right: none; border-bottom: 1px solid var(--border); padding: 1.25rem; }
   .upgrade-step:last-child { border-bottom: none; }
   .upgrade-step::after { display: none; }
-  .platform-grid { grid-template-columns: 1fr; }
+
+  /* ── MOBILE TAKEAWAYS ── */
+  .takeaway { gap: 1rem; margin-bottom: 1.5rem; }
+  .takeaway-num { width: 30px; height: 30px; font-size: 0.75rem; }
+  .takeaway-content h4 { font-size: 0.9rem; }
+  .takeaway-content p { font-size: 0.85rem; }
+
+  /* ── MOBILE SOURCES ── */
+  .sources li { font-size: 0.7rem; padding: 0.4rem 0; }
+
+  /* ── MOBILE FOOTER ── */
+  .site-footer { padding: 2rem 1rem; font-size: 0.7rem; }
 }
 </style>
 </head>
@@ -370,7 +496,7 @@ tbody tr:last-child td { border-bottom: none; }
         </tr>
         <tr class="highlight-row">
           <td class="part-name">RX 9060 XT 8GB</td><td>8GB GDDR6</td>
-          <td class="price">~$310–340</td><td class="price">$299</td><td>150W</td>
+          <td class="price">~$310–340</td><td class="price">$309</td><td>150W</td>
           <td>Best raw gaming speed at price; FSR 4 upscaling</td>
           <td class="good">Strong native performance. VRAM limited.</td>
         </tr>
@@ -382,7 +508,7 @@ tbody tr:last-child td { border-bottom: none; }
         </tr>
         <tr class="highlight-row">
           <td class="part-name">RX 9060 XT 16GB</td><td>16GB GDDR6</td>
-          <td class="price">~$390–470</td><td class="price">$349</td><td>150W</td>
+          <td class="price">~$390–470</td><td class="price">$369</td><td>150W</td>
           <td>16GB future-proofs; best mid-range value</td>
           <td class="best">★ Best mid-range for GTA 6</td>
         </tr>
@@ -396,26 +522,32 @@ tbody tr:last-child td { border-bottom: none; }
     </table>
   </div>
 
-  <h3>Upper Mid-Range — $500 to $800</h3>
+  <h3>Upper Mid-Range — $550 to $800</h3>
   <div class="table-wrap">
     <table>
       <thead><tr><th>GPU</th><th>VRAM</th><th>Street Price</th><th>MSRP</th><th>Power</th><th>Strengths</th><th>GTA 6 Outlook</th></tr></thead>
       <tbody>
         <tr>
+          <td class="part-name">RX 9070</td><td>16GB GDDR6</td>
+          <td class="price">~$590–670</td><td class="price">$569</td><td>220W</td>
+          <td>16GB; cheaper than RTX 5070; strong 1440p</td>
+          <td class="good">Great value. 16GB is the sweet spot.</td>
+        </tr>
+        <tr>
           <td class="part-name">RTX 5070</td><td>12GB GDDR7</td>
-          <td class="price">~$600–700</td><td class="price">$549</td><td>250W</td>
+          <td class="price">~$550–630</td><td class="price">$549</td><td>250W</td>
           <td>Strong 1440p; DLSS 4; near-RTX 4080 speed</td>
           <td class="good">Very good. 12GB adequate.</td>
         </tr>
         <tr class="highlight-row">
           <td class="part-name">RX 9070 XT</td><td>16GB GDDR6</td>
-          <td class="price">~$729–799</td><td class="price">$549</td><td>300W</td>
+          <td class="price">~$630–729</td><td class="price">$619</td><td>300W</td>
           <td>16GB; excellent raw gaming speed; strong 1440p</td>
           <td class="best">★ Best upper-mid for GTA 6</td>
         </tr>
         <tr>
           <td class="part-name">RTX 5070 Ti</td><td>16GB GDDR7</td>
-          <td class="price">~$900–1,050</td><td class="price">$749</td><td>300W</td>
+          <td class="price">~$820–1,050</td><td class="price">$749</td><td>300W</td>
           <td>16GB; excellent 1440p/4K; DLSS 4</td>
           <td class="good">Overkill for 1080p. Great 1440p.</td>
         </tr>
@@ -440,8 +572,8 @@ tbody tr:last-child td { border-bottom: none; }
         </tr>
         <tr>
           <td class="part-name">RTX 5090</td><td>32GB GDDR7</td>
-          <td class="price up">~$2,900–3,500</td><td class="price">$1,999</td><td>575W</td>
-          <td>50–75% above MSRP. 32GB VRAM. Fastest GPU available. 24% faster than 4090. Requires 1000W+ PSU.</td>
+          <td class="price up">~$2,900–4,150</td><td class="price">$1,999</td><td>575W</td>
+          <td>50–100% above MSRP. 32GB VRAM. Fastest GPU available. 24% faster than 4090. Requires 1000W+ PSU.</td>
         </tr>
       </tbody>
     </table>
@@ -454,7 +586,7 @@ tbody tr:last-child td { border-bottom: none; }
 
   <div class="callout">
     <div class="callout-title">On VRAM for GTA 6</div>
-    <p>GTA 6 is an open-world game on the RAGE 9 engine that constantly streams textures. <strong>8GB will work but requires Medium textures. 12GB is comfortable. 16GB is the sweet spot.</strong> The RTX 5080's 16GB at $1,250+ is a tough sell when the RX 9060 XT 16GB offers the same VRAM for $390–470. The RTX 4090's 24GB and RTX 5090's 32GB are overkill for gaming — those VRAM quantities serve AI/professional workloads.</p>
+    <p>GTA 6 is an open-world game on the RAGE 9 engine that constantly streams textures. <strong>8GB will work but requires Medium textures. 12GB is comfortable. 16GB is the sweet spot.</strong> The RTX 5080's 16GB at $1,200+ is a tough sell when the RX 9060 XT 16GB offers the same VRAM for $390–470, or the RX 9070 offers 16GB for ~$590–670. The RTX 4090's 24GB and RTX 5090's 32GB are overkill for gaming — those VRAM quantities serve AI/professional workloads.</p>
   </div>
 
   <div class="callout info">
@@ -557,7 +689,22 @@ tbody tr:last-child td { border-bottom: none; }
 
   <div class="callout">
     <div class="callout-title">Do You Really Need the $449 CPU?</div>
-    <p>The Ryzen 7 9800X3D is the best gaming CPU. Period. <strong>But for GTA 6 specifically, the graphics card is what determines your frame rate</strong> — you'll get almost the same FPS with a $150 Ryzen 5 5600 and a $449 9800X3D when using the same graphics card, because the game pushes the GPU way harder than the CPU. The 9800X3D matters more in competitive shooters and simulation games. If budget is a concern, that $300 difference buys a much better graphics card — and THAT will actually improve your GTA 6 experience.</p>
+    <div class="callout-comparison">
+      <div class="comparison-col">
+        <div class="comparison-header good">Ryzen 5 5600</div>
+        <div class="comparison-price">$150</div>
+        <div class="comparison-detail">72% of best CPU's gaming speed</div>
+        <div class="comparison-detail"><strong>$300 saved</strong> = much better GPU</div>
+      </div>
+      <div class="comparison-vs">vs</div>
+      <div class="comparison-col">
+        <div class="comparison-header orange">Ryzen 7 9800X3D</div>
+        <div class="comparison-price">$449</div>
+        <div class="comparison-detail">100% — fastest gaming CPU</div>
+        <div class="comparison-detail">Matters most in competitive shooters</div>
+      </div>
+    </div>
+    <p class="callout-verdict"><strong>For GTA 6:</strong> The GPU determines your frame rate, not the CPU. Both CPUs deliver nearly the same FPS with the same graphics card. That $300 goes further in a better GPU.</p>
   </div>
 </section>
 
@@ -612,22 +759,44 @@ tbody tr:last-child td { border-bottom: none; }
         <tr><td><span class="tier-label tier-budget">$700–800</span></td><td>AM4 (budget)</td><td class="part-name">MSI B550-A PRO</td><td class="price">~$90</td><td>Better power delivery, two SSD slots</td></tr>
         <tr><td><span class="tier-label tier-mid">$900–1,100</span></td><td>AM5 (future-proof)</td><td class="part-name">ASRock B650M Pro RS WiFi</td><td class="price">~$110</td><td>Built-in WiFi, compact size, great starting point</td></tr>
         <tr><td><span class="tier-label tier-mid">$900–1,100</span></td><td>AM5 (future-proof)</td><td class="part-name">Gigabyte B650 AORUS Elite AX</td><td class="price">~$145</td><td>WiFi, fast ethernet, full-size board</td></tr>
-        <tr><td><span class="tier-label tier-high">$1,200+</span></td><td>AM5 (future-proof)</td><td class="part-name">ASUS TUF Gaming X670E-Plus WiFi</td><td class="price">~$220</td><td>Premium power delivery, fastest connections, WiFi</td></tr>
-        <tr><td><span class="tier-label tier-ultra">$2,000+</span></td><td>AM5 (future-proof)</td><td class="part-name">MSI MEG X670E ACE</td><td class="price">~$350</td><td>Top-end everything: 10G networking, Thunderbolt, 3 SSD slots</td></tr>
+        <tr><td><span class="tier-label tier-high">$1,200–1,500</span></td><td>AM5 (future-proof)</td><td class="part-name">Gigabyte B850M Gaming Plus WiFi</td><td class="price">~$155</td><td>Gen 5 GPU slot (new GPUs use it), WiFi, compact</td></tr>
+        <tr><td><span class="tier-label tier-high">$1,200–1,500</span></td><td>AM5 (future-proof)</td><td class="part-name">Gigabyte B850 AORUS Elite WiFi</td><td class="price">~$170</td><td>Gen 5 GPU slot, full-size board, strong power delivery</td></tr>
+        <tr><td><span class="tier-label tier-ultra">$2,000+</span></td><td>AM5 (future-proof)</td><td class="part-name">ASUS TUF Gaming X670E-Plus WiFi</td><td class="price">~$220</td><td>Premium power delivery, fastest connections, WiFi</td></tr>
+        <tr><td><span class="tier-label tier-ultra">$3,000+</span></td><td>AM5 (future-proof)</td><td class="part-name">MSI MEG X670E ACE</td><td class="price">~$350</td><td>Top-end everything: 10G networking, Thunderbolt, 3 SSD slots</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="callout">
     <div class="callout-title">The Big Decision — Save Now or Save Later?</div>
-    <p>The budget AM4 platform saves you ~$130–180 upfront. That's real money that buys a better graphics card. <strong>But AM4 is a dead end</strong> — when you want a faster CPU later, you'd have to replace the motherboard AND the memory too ($200–300 extra). The AM5 platform costs more now, but when you want to upgrade the CPU in 2027–28, you just swap the CPU — no new motherboard or memory needed. <strong>AM5 pays for itself by the first upgrade.</strong> AM4 only wins if you never plan to upgrade at all.</p>
+    <div class="callout-comparison">
+      <div class="comparison-col">
+        <div class="comparison-header good">AM4 (Budget)</div>
+        <div class="comparison-price">Save $130–180 now</div>
+        <div class="comparison-detail">More money for a better GPU today</div>
+        <div class="comparison-detail up">Dead end — upgrading CPU later means new board + new RAM ($200–300 extra)</div>
+      </div>
+      <div class="comparison-vs">vs</div>
+      <div class="comparison-col">
+        <div class="comparison-header good">AM5 (Future-Proof)</div>
+        <div class="comparison-price">$130–180 more upfront</div>
+        <div class="comparison-detail">Upgrade CPU later — just swap the chip</div>
+        <div class="comparison-detail good">No new motherboard or RAM needed</div>
+      </div>
+    </div>
+    <p class="callout-verdict"><strong>Bottom line:</strong> AM5 pays for itself by the first upgrade. AM4 only wins if you never plan to upgrade at all.</p>
   </div>
 </section>
 
 <!-- ══════════ BUILDS ══════════ -->
 <section id="builds">
   <h2>Recommended <em>Builds</em></h2>
-  <p class="lead">Five tiers from entry-level to absurd. Cross-referenced with TechGuided, GamersNexus, WePC, and TechBuyersGuru. All prices reflect February 2026 street prices.</p>
+  <p class="lead">Six tiers from entry-level to absurd. Cross-referenced with TechGuided, GamersNexus, WePC, and TechBuyersGuru. All prices reflect February 2026 street prices.</p>
+
+  <div class="callout warning">
+    <div class="callout-title">RAM Pricing Warning</div>
+    <p>DDR5 32GB prices range wildly right now — from ~$100 for bottom-shelf kits to $300+ for quality DDR5-6000 CL30. GamersNexus called RAM "the most difficult part" of their builds and said "no DDR5 we found is worth buying right now." The $100 figure in our builds is the floor, not the average. Budget an extra $50–100 for a decent kit. DDR4 (AM4 builds) is more stable at ~$55 for 16GB.</p>
+  </div>
 
   <!-- BUDGET -->
   <div class="build-card">
@@ -650,7 +819,7 @@ tbody tr:last-child td { border-bottom: none; }
 
   <!-- MID -->
   <div class="build-card">
-    <div class="build-header"><h4>Mid-Range Build</h4><span class="build-tag mid">~$950–$1,100</span></div>
+    <div class="build-header"><h4>Mid-Range Build</h4><span class="build-tag mid">~$1,000–$1,100</span></div>
     <table>
       <thead><tr><th>Component</th><th>Part</th><th style="text-align:right">Price</th></tr></thead>
       <tbody>
@@ -658,32 +827,52 @@ tbody tr:last-child td { border-bottom: none; }
         <tr><td class="part-name">Motherboard</td><td>ASRock B650M Pro RS WiFi</td><td class="price">$110</td></tr>
         <tr><td class="part-name">RAM</td><td>32GB DDR5-6000 (2×16GB)</td><td class="price">$100</td></tr>
         <tr><td class="part-name">GPU</td><td>RX 9060 XT 16GB</td><td class="price">$390–470</td></tr>
-        <tr><td class="part-name">Storage</td><td>1TB NVMe SSD Gen 4</td><td class="price">$80</td></tr>
+        <tr><td class="part-name">Storage</td><td>2TB Crucial P3 Plus NVMe Gen 4</td><td class="price">$120</td></tr>
         <tr><td class="part-name">PSU</td><td>650W 80+ Bronze</td><td class="price">$60</td></tr>
-        <tr><td class="part-name">Case</td><td>Mid-tower w/ airflow</td><td class="price">$55</td></tr>
+        <tr><td class="part-name">Case</td><td>Lian Li Lancool 207</td><td class="price">$55</td></tr>
       </tbody>
     </table>
-    <div class="build-total"><span class="total-label">Estimated Total</span><div><span class="total-price">$975 – $1,055</span><span class="gpu-pct"> · GPU 37–44%</span></div></div>
+    <div class="build-total"><span class="total-label">Estimated Total</span><div><span class="total-price">$1,015 – $1,095</span><span class="gpu-pct"> · GPU 38–43%</span></div></div>
     <div class="build-note"><strong>Target:</strong> 1080p High / 1440p Medium, 60 FPS. AM5 platform = future CPU upgrades. 16GB VRAM is the standout feature. <strong>Best value tier.</strong></div>
   </div>
 
   <!-- HIGH -->
   <div class="build-card">
-    <div class="build-header"><h4>High-Performance Build</h4><span class="build-tag high">~$1,200–$1,500</span></div>
+    <div class="build-header"><h4>High-Performance Build</h4><span class="build-tag high">~$1,300–$1,600</span></div>
     <table>
       <thead><tr><th>Component</th><th>Part</th><th style="text-align:right">Price</th></tr></thead>
       <tbody>
         <tr><td class="part-name">CPU</td><td>AMD Ryzen 7 7700X or 9700X</td><td class="price">$248–313</td></tr>
-        <tr><td class="part-name">Motherboard</td><td>Gigabyte B650 AORUS Elite AX</td><td class="price">$145</td></tr>
+        <tr><td class="part-name">Motherboard</td><td>Gigabyte B850 AORUS Elite WiFi</td><td class="price">$170</td></tr>
         <tr><td class="part-name">RAM</td><td>32GB DDR5-6000 (2×16GB)</td><td class="price">$100</td></tr>
-        <tr><td class="part-name">GPU</td><td>RTX 5060 Ti 16GB or RTX 5070</td><td class="price">$500–700</td></tr>
-        <tr><td class="part-name">Storage</td><td>1TB NVMe SSD Gen 4</td><td class="price">$85</td></tr>
+        <tr><td class="part-name">GPU</td><td>RTX 5060 Ti 16GB or RTX 5070</td><td class="price">$500–630</td></tr>
+        <tr><td class="part-name">Storage</td><td>2TB NVMe SSD Gen 4</td><td class="price">$130</td></tr>
         <tr><td class="part-name">PSU</td><td>750W 80+ Gold</td><td class="price">$80</td></tr>
-        <tr><td class="part-name">Case</td><td>Quality mid-tower</td><td class="price">$65</td></tr>
+        <tr><td class="part-name">Case</td><td>Lian Li Vector V100 Mini</td><td class="price">$80</td></tr>
       </tbody>
     </table>
-    <div class="build-total"><span class="total-label">Estimated Total</span><div><span class="total-price">$1,223 – $1,488</span><span class="gpu-pct"> · GPU 40–47%</span></div></div>
-    <div class="build-note"><strong>Target:</strong> 1440p High, 60+ FPS. 8-core CPU for streaming headroom. RTX 5060 Ti 16GB for great value, RTX 5070 if you can stretch. Strong all-around system.</div>
+    <div class="build-total"><span class="total-label">Estimated Total</span><div><span class="total-price">$1,308 – $1,503</span><span class="gpu-pct"> · GPU 38–42%</span></div></div>
+    <div class="build-note"><strong>Target:</strong> 1440p High, 60+ FPS. 8-core CPU for streaming headroom. RTX 5060 Ti 16GB for great value, RTX 5070 if you can stretch. B850 board has Gen 5 GPU slot for current GPUs.</div>
+  </div>
+
+  <!-- SWEET SPOT -->
+  <div class="build-card">
+    <div class="build-header"><h4>Sweet Spot Build</h4><span class="build-tag high">~$2,000–$2,300</span></div>
+    <table>
+      <thead><tr><th>Component</th><th>Part</th><th style="text-align:right">Price</th></tr></thead>
+      <tbody>
+        <tr><td class="part-name">CPU</td><td>AMD Ryzen 7 9800X3D</td><td class="price">$449</td></tr>
+        <tr><td class="part-name">Cooler</td><td>Thermalright Peerless Assassin 120</td><td class="price">$40</td></tr>
+        <tr><td class="part-name">Motherboard</td><td>Gigabyte B850 AORUS Elite WiFi</td><td class="price">$170</td></tr>
+        <tr><td class="part-name">RAM</td><td>32GB DDR5-6000 (2×16GB)</td><td class="price">$100–150</td></tr>
+        <tr><td class="part-name">GPU</td><td>RX 9070 XT 16GB</td><td class="price">$630–729</td></tr>
+        <tr><td class="part-name">Storage</td><td>2TB NVMe SSD Gen 4</td><td class="price">$130</td></tr>
+        <tr><td class="part-name">PSU</td><td>850W 80+ Gold</td><td class="price">$100</td></tr>
+        <tr><td class="part-name">Case</td><td>Corsair 4000D Airflow</td><td class="price">$90</td></tr>
+      </tbody>
+    </table>
+    <div class="build-total"><span class="total-label">Estimated Total</span><div><span class="total-price">$1,709 – $1,858</span><span class="gpu-pct"> · GPU 37–39%</span></div></div>
+    <div class="build-note"><strong>Target:</strong> 1440p High–Ultra, 60+ FPS. Best gaming CPU + 16GB AMD GPU. TechBuyersGuru's $2,500 tier uses this same CPU+GPU combo. Best all-around gaming system without overpaying.</div>
   </div>
 
   <!-- ULTRA -->
@@ -699,7 +888,7 @@ tbody tr:last-child td { border-bottom: none; }
         <tr><td class="part-name">GPU</td><td>RTX 5080 16GB</td><td class="price">$1,200–1,400</td></tr>
         <tr><td class="part-name">Storage</td><td>2TB NVMe SSD Gen 4</td><td class="price">$140</td></tr>
         <tr><td class="part-name">PSU</td><td>850W 80+ Gold</td><td class="price">$110</td></tr>
-        <tr><td class="part-name">Case</td><td>Premium full-tower</td><td class="price">$100</td></tr>
+        <tr><td class="part-name">Case</td><td>Antec Flux Pro</td><td class="price">$100</td></tr>
       </tbody>
     </table>
     <div class="build-total"><span class="total-label">Estimated Total</span><div><span class="total-price">$2,319 – $2,659</span><span class="gpu-pct"> · GPU 53–56%</span></div></div>
@@ -708,7 +897,7 @@ tbody tr:last-child td { border-bottom: none; }
 
   <!-- HALO -->
   <div class="build-card">
-    <div class="build-header"><h4>Money-Is-No-Object Build</h4><span class="build-tag halo">~$4,700–$6,100</span></div>
+    <div class="build-header"><h4>Money-Is-No-Object Build</h4><span class="build-tag halo">~$4,700–$6,800</span></div>
     <table>
       <thead><tr><th>Component</th><th>Part</th><th style="text-align:right">Price</th></tr></thead>
       <tbody>
@@ -716,14 +905,19 @@ tbody tr:last-child td { border-bottom: none; }
         <tr><td class="part-name">Cooler</td><td>360mm AIO (e.g. Arctic Liquid Freezer III)</td><td class="price">$100–150</td></tr>
         <tr><td class="part-name">Motherboard</td><td>MSI MEG X670E ACE or ASUS ROG Crosshair X670E Hero</td><td class="price">$350–500</td></tr>
         <tr><td class="part-name">RAM</td><td>64GB DDR5-6400 CL28 (2×32GB)</td><td class="price">$250–350</td></tr>
-        <tr><td class="part-name">GPU</td><td>RTX 5090 32GB</td><td class="price">$2,900–3,500</td></tr>
+        <tr><td class="part-name">GPU</td><td>RTX 5090 32GB</td><td class="price">$2,900–4,150</td></tr>
         <tr><td class="part-name">Storage</td><td>2TB Gen 5 NVMe + 4TB Gen 4 NVMe</td><td class="price">$300–450</td></tr>
         <tr><td class="part-name">PSU</td><td>1200W 80+ Platinum (e.g. Corsair HX1200i)</td><td class="price">$200–280</td></tr>
         <tr><td class="part-name">Case</td><td>Full-tower (e.g. Fractal Torrent, Corsair 5000D)</td><td class="price">$150–200</td></tr>
       </tbody>
     </table>
-    <div class="build-total"><span class="total-label">Estimated Total</span><div><span class="total-price">$4,749 – $6,105</span><span class="gpu-pct"> · GPU 57–61%</span></div></div>
-    <div class="build-note"><strong>Target:</strong> 4K Ultra, 60+ FPS on anything. 32GB VRAM. 575W GPU requires serious cooling and PSU. Currently paying 50–75% over MSRP on the GPU alone. This build exists for people who don't look at price tags.</div>
+    <div class="build-total"><span class="total-label">Estimated Total</span><div><span class="total-price">$4,749 – $6,755</span><span class="gpu-pct"> · GPU 57–61%</span></div></div>
+    <div class="build-note"><strong>Target:</strong> 4K Ultra, 60+ FPS on anything. 32GB VRAM. 575W GPU requires serious cooling and PSU. Currently paying 50–100% over MSRP on the GPU alone. This build exists for people who don't look at price tags.</div>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-title">Consider a Prebuilt for $2,000+</div>
+    <p>Prebuilt OEMs haven't fully repriced for the memory crisis yet. At the ultra and halo tiers, a prebuilt PC might actually <strong>cost less than building it yourself</strong> right now. TechBuyersGuru notes that Skytech and other system integrators are still selling 9800X3D + RTX 5080 systems at prices that beat DIY component costs. Worth comparing before committing to a self-build at these price points.</p>
   </div>
 </section>
 
@@ -791,7 +985,25 @@ tbody tr:last-child td { border-bottom: none; }
 
   <div class="callout">
     <div class="callout-title">The Math on AM5 vs AM4</div>
-    <p>AM5 platform costs ~$150 more upfront (B650 + DDR5 vs B550 + DDR4). But when you upgrade the CPU in 2027–28, you save $200–300 because you're only buying a CPU — not a new motherboard and RAM too. <strong>AM5 breaks even by the first upgrade and saves money after that.</strong> AM4 only wins if you never plan to upgrade.</p>
+    <div class="callout-math">
+      <div class="math-row">
+        <span class="math-label">AM5 upfront premium</span>
+        <span class="math-value up">+$150</span>
+      </div>
+      <div class="math-row">
+        <span class="math-label">AM4 upgrade cost (new board + RAM + CPU)</span>
+        <span class="math-value up">$200–300 extra</span>
+      </div>
+      <div class="math-row">
+        <span class="math-label">AM5 upgrade cost (CPU swap only)</span>
+        <span class="math-value good">$0 extra</span>
+      </div>
+      <div class="math-row result">
+        <span class="math-label">After first upgrade, AM5 saves you</span>
+        <span class="math-value good">$50–150</span>
+      </div>
+    </div>
+    <p class="callout-verdict"><strong>AM5 breaks even by the first upgrade and saves money after that.</strong> AM4 only wins if you never plan to upgrade.</p>
   </div>
 </section>
 
@@ -805,13 +1017,13 @@ tbody tr:last-child td { border-bottom: none; }
 
   <div class="takeaway"><div class="takeaway-num">3</div><div class="takeaway-content"><h4>GPU is where your money matters most</h4><p>35–65% of every build goes to the GPU. GTA 6 will be GPU-bound. Every dollar shifted toward the GPU = more frames.</p></div></div>
 
-  <div class="takeaway"><div class="takeaway-num">4</div><div class="takeaway-content"><h4>16GB VRAM is the sweet spot</h4><p>RX 9060 XT 16GB ($390–470) and RTX 5060 Ti 16GB ($500–530) are the standout value cards. RX 9070 XT ($729+) for more power. 8GB works but requires texture compromises.</p></div></div>
+  <div class="takeaway"><div class="takeaway-num">4</div><div class="takeaway-content"><h4>16GB VRAM is the sweet spot</h4><p>RX 9060 XT 16GB ($390–470) and RTX 5060 Ti 16GB ($500–530) are the standout value cards. RX 9070 ($590–670) and RX 9070 XT ($630–729) for more power. 8GB works but requires texture compromises.</p></div></div>
 
   <div class="takeaway"><div class="takeaway-num">5</div><div class="takeaway-content"><h4>AM5 is the platform to buy for upgradeability</h4><p>Start with a $180 Ryzen 5 7600, upgrade to a 9800X3D or Zen 6 later. Same board, same RAM. AM4 and LGA 1700 are dead ends.</p></div></div>
 
   <div class="takeaway"><div class="takeaway-num">6</div><div class="takeaway-content"><h4>The 9800X3D is the best gaming CPU — but not mandatory</h4><p>GTA 6 will be GPU-limited. The $300 difference between a 5600 and 9800X3D buys a much better GPU, which matters more for this game.</p></div></div>
 
-  <div class="takeaway"><div class="takeaway-num">7</div><div class="takeaway-content"><h4>High-end GPUs are insanely overpriced right now</h4><p>RTX 5090: $2,900–3,500 (MSRP $1,999). RTX 4090: $2,755 new, discontinued. RTX 5080: $1,250+ (MSRP $999). The used market offers dramatically better value.</p></div></div>
+  <div class="takeaway"><div class="takeaway-num">7</div><div class="takeaway-content"><h4>High-end GPUs are insanely overpriced right now</h4><p>RTX 5090: $2,900–4,150 (MSRP $1,999). RTX 4090: $2,755 new, discontinued. RTX 5080: $1,200+ (MSRP $999). The used market offers dramatically better value.</p></div></div>
 
   <div class="takeaway"><div class="takeaway-num">8</div><div class="takeaway-content"><h4>The used market is a lifeline</h4><p>Used RX 6800 XT ($250–300), RTX 3080 ($200–250), RTX 4070 Ti ($350–400) all outperform new cards at their price. If comfortable buying secondhand, your dollar goes much further.</p></div></div>
 
@@ -855,16 +1067,21 @@ tbody tr:last-child td { border-bottom: none; }
 <script>
 Chart.defaults.color = '#8a8a9a';
 Chart.defaults.font.family = "'DM Sans', sans-serif";
+const isMobile = window.innerWidth < 768;
+const mobileFontSize = isMobile ? 9 : 12;
+const mobileTickSize = isMobile ? 8 : 11;
 
 // ── Chart 1: MSRP vs Street Price (What you SHOULD pay vs what you ACTUALLY pay) ──
 new Chart(document.getElementById('gpuInflationChart'), {
   type: 'bar',
   data: {
-    labels: ['RTX 5060', 'RTX 5060 Ti', 'RX 9060 XT 16GB', 'RTX 5070', 'RX 9070 XT', 'RTX 5070 Ti', 'RTX 5080', 'RTX 5090'],
+    labels: isMobile
+      ? ['5060', '5060Ti', '9060XT', '9070', '5070', '9070XT', '5070Ti', '5080', '5090']
+      : ['RTX 5060', 'RTX 5060 Ti', 'RX 9060 XT 16GB', 'RX 9070', 'RTX 5070', 'RX 9070 XT', 'RTX 5070 Ti', 'RTX 5080', 'RTX 5090'],
     datasets: [
       {
         label: 'Official MSRP',
-        data: [299, 379, 349, 549, 549, 749, 999, 1999],
+        data: [299, 379, 369, 569, 549, 619, 749, 999, 1999],
         backgroundColor: 'rgba(85,192,122,0.5)',
         borderColor: 'rgba(85,192,122,0.8)',
         borderWidth: 1,
@@ -873,7 +1090,7 @@ new Chart(document.getElementById('gpuInflationChart'), {
       },
       {
         label: 'What You Actually Pay (Feb 2026)',
-        data: [349, 409, 430, 650, 765, 1000, 1300, 3200],
+        data: [349, 409, 430, 630, 590, 680, 935, 1300, 3200],
         backgroundColor: 'rgba(224,85,85,0.5)',
         borderColor: 'rgba(224,85,85,0.8)',
         borderWidth: 1,
@@ -887,7 +1104,7 @@ new Chart(document.getElementById('gpuInflationChart'), {
     plugins: {
       legend: {
         position: 'top',
-        labels: { padding: 20, usePointStyle: true, pointStyle: 'rectRounded', font: { size: 12 } }
+        labels: { padding: isMobile ? 8 : 20, usePointStyle: true, pointStyle: 'rectRounded', font: { size: isMobile ? 9 : 12 } }
       },
       tooltip: {
         callbacks: {
@@ -915,21 +1132,22 @@ new Chart(document.getElementById('gpuInflationChart'), {
 });
 
 // ── Chart 2: Cost Per GB of VRAM (lower = better value) ──
-const valueLabels = ['Arc B570 (10GB)', 'RX 9060 XT 16GB ★', 'Arc B580 (12GB)', 'RTX 5060 Ti 16GB', 'RTX 5060 (8GB)', 'RX 9060 XT 8GB', 'RX 9070 XT (16GB)', 'RTX 5070 (12GB)', 'RTX 5060 Ti 8GB', 'RTX 5070 Ti (16GB)', 'RTX 5080 (16GB)', 'RTX 4090 (24GB)', 'RTX 5090 (32GB)'];
-const costPerGB = [20, 27, 25, 33, 44, 41, 48, 54, 51, 63, 81, 115, 100];
+const valueLabelsDesktop = ['Arc B570 (10GB)', 'RX 9060 XT 16GB ★', 'Arc B580 (12GB)', 'RTX 5060 Ti 16GB', 'RTX 5060 (8GB)', 'RX 9060 XT 8GB', 'RX 9070 (16GB)', 'RX 9070 XT (16GB)', 'RTX 5070 (12GB)', 'RTX 5060 Ti 8GB', 'RTX 5070 Ti (16GB)', 'RTX 5080 (16GB)', 'RTX 4090 (24GB)', 'RTX 5090 (32GB)'];
+const valueLabelsMobile = ['B570 10G', '9060XT 16G ★', 'B580 12G', '5060Ti 16G', '5060 8G', '9060XT 8G', '9070 16G', '9070XT 16G', '5070 12G', '5060Ti 8G', '5070Ti 16G', '5080 16G', '4090 24G', '5090 32G'];
+const costPerGB = [20, 27, 25, 33, 44, 41, 39, 43, 49, 51, 58, 81, 115, 100];
 
 // Sort by cost per GB ascending for better visual
-const sorted = valueLabels.map((l, i) => ({ label: l, val: costPerGB[i] }))
+const sortedDesktop = valueLabelsDesktop.map((l, i) => ({ label: l, mobileLabel: valueLabelsMobile[i], val: costPerGB[i] }))
   .sort((a, b) => a.val - b.val);
 
 new Chart(document.getElementById('gpuValueChart'), {
   type: 'bar',
   data: {
-    labels: sorted.map(s => s.label),
+    labels: sortedDesktop.map(s => isMobile ? s.mobileLabel : s.label),
     datasets: [{
       label: 'Cost Per GB of VRAM',
-      data: sorted.map(s => s.val),
-      backgroundColor: sorted.map(s =>
+      data: sortedDesktop.map(s => s.val),
+      backgroundColor: sortedDesktop.map(s =>
         s.val <= 30 ? 'rgba(85,192,122,0.7)' :
         s.val <= 50 ? 'rgba(240,192,64,0.7)' :
         s.val <= 70 ? 'rgba(224,136,74,0.7)' :
@@ -954,10 +1172,10 @@ new Chart(document.getElementById('gpuValueChart'), {
       x: {
         beginAtZero: true,
         grid: { color: 'rgba(255,255,255,0.04)' },
-        ticks: { callback: v => `$${v}/GB` },
-        title: { display: true, text: 'Lower = Better Value', color: '#5a5a6e', font: { size: 11, weight: 'bold' } }
+        ticks: { callback: v => `$${v}/GB`, font: { size: mobileTickSize } },
+        title: { display: !isMobile, text: 'Lower = Better Value', color: '#5a5a6e', font: { size: 11, weight: 'bold' } }
       },
-      y: { grid: { display: false } }
+      y: { grid: { display: false }, ticks: { font: { size: mobileTickSize } } }
     }
   }
 });
@@ -966,30 +1184,21 @@ new Chart(document.getElementById('gpuValueChart'), {
 new Chart(document.getElementById('gpuPerfChart'), {
   type: 'bar',
   data: {
-    labels: [
-      'Arc B570 — $200',
-      'Arc B580 — $299',
-      'RTX 5060 — $349',
-      'RX 9060 XT — $325',
-      'RTX 5060 Ti 16GB — $515',
-      'RX 9070 XT — $765 ★',
-      'RTX 5070 — $650',
-      'RTX 5070 Ti — $1,000',
-      'RTX 5080 — $1,300',
-      'RTX 4090 — $2,755',
-      'RTX 5090 — $3,200'
-    ],
+    labels: isMobile
+      ? ['B570 $200', 'B580 $299', '5060 $349', '9060XT $325', '5060Ti $515', '9070 $630', '5070 $590', '9070XT $680', '5070Ti $935', '5080 $1.3K', '4090 $2.8K', '5090 $3.2K']
+      : ['Arc B570 — $200', 'Arc B580 — $299', 'RTX 5060 — $349', 'RX 9060 XT — $325', 'RTX 5060 Ti 16GB — $515', 'RX 9070 — $630', 'RTX 5070 — $590', 'RX 9070 XT — $680 ★', 'RTX 5070 Ti — $935', 'RTX 5080 — $1,300', 'RTX 4090 — $2,755', 'RTX 5090 — $3,200'],
     datasets: [{
       label: 'Relative Gaming Performance',
-      data: [65, 82, 100, 105, 120, 145, 150, 175, 200, 215, 265],
+      data: [65, 82, 100, 105, 120, 135, 150, 145, 175, 200, 215, 265],
       backgroundColor: [
         'rgba(80,200,216,0.6)',
         'rgba(80,200,216,0.6)',
         'rgba(118,185,71,0.6)',
         'rgba(224,85,85,0.6)',
         'rgba(118,185,71,0.6)',
-        'rgba(224,85,85,0.7)',
+        'rgba(224,85,85,0.6)',
         'rgba(118,185,71,0.6)',
+        'rgba(224,85,85,0.7)',
         'rgba(118,185,71,0.6)',
         'rgba(118,185,71,0.7)',
         'rgba(240,192,64,0.7)',
@@ -1014,10 +1223,10 @@ new Chart(document.getElementById('gpuPerfChart'), {
       x: {
         beginAtZero: true,
         grid: { color: 'rgba(255,255,255,0.04)' },
-        ticks: { callback: v => `${v}%` },
-        title: { display: true, text: 'RTX 5060 = 100% baseline', color: '#5a5a6e', font: { size: 11 } }
+        ticks: { callback: v => `${v}%`, font: { size: mobileTickSize } },
+        title: { display: !isMobile, text: 'RTX 5060 = 100% baseline', color: '#5a5a6e', font: { size: 11 } }
       },
-      y: { grid: { display: false } }
+      y: { grid: { display: false }, ticks: { font: { size: mobileTickSize } } }
     }
   }
 });
@@ -1026,16 +1235,9 @@ new Chart(document.getElementById('gpuPerfChart'), {
 new Chart(document.getElementById('cpuChart'), {
   type: 'bar',
   data: {
-    labels: [
-      'Ryzen 5 5600 — $150',
-      'Ryzen 5 7600 — $180',
-      'Ryzen 5 9600X — $180',
-      'i5-14600K — $240',
-      'Ryzen 7 7700X — $248',
-      'Ryzen 7 9700X — $313',
-      'Ryzen 7 9800X3D — $449',
-      'Ryzen 7 9850X3D — $499',
-    ],
+    labels: isMobile
+      ? ['5600 $150', '7600 $180', '9600X $180', '14600K $240', '7700X $248', '9700X $313', '9800X3D $449', '9850X3D $499']
+      : ['Ryzen 5 5600 — $150', 'Ryzen 5 7600 — $180', 'Ryzen 5 9600X — $180', 'i5-14600K — $240', 'Ryzen 7 7700X — $248', 'Ryzen 7 9700X — $313', 'Ryzen 7 9800X3D — $449', 'Ryzen 7 9850X3D — $499'],
     datasets: [{
       label: 'Gaming Performance',
       data: [72, 86, 90, 85, 88, 92, 100, 103],
@@ -1071,10 +1273,10 @@ new Chart(document.getElementById('cpuChart'), {
       x: {
         min: 0, max: 110,
         grid: { color: 'rgba(255,255,255,0.04)' },
-        ticks: { callback: v => `${v}%` },
-        title: { display: true, text: 'The $150 CPU gets you 72% of what the $449 CPU does — the gap is smaller than you\'d think', color: '#8a8a9a', font: { size: 11, style: 'italic' } }
+        ticks: { callback: v => `${v}%`, font: { size: mobileTickSize } },
+        title: { display: true, text: isMobile ? '$150 CPU → 72% of $449 CPU. Gap is small.' : 'The $150 CPU gets you 72% of what the $449 CPU does — the gap is smaller than you\'d think', color: '#8a8a9a', font: { size: isMobile ? 9 : 11, style: 'italic' } }
       },
-      y: { grid: { display: false } }
+      y: { grid: { display: false }, ticks: { font: { size: mobileTickSize } } }
     }
   }
 });
